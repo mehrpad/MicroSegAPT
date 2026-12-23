@@ -1,0 +1,170 @@
+{
+  "reference_commit": "e6e9fda5c77d29217947fe5efad287df9e0e9be7",
+  "source_sha256_scope": "SHA-256 of the committed (LF) source file at reference_commit",
+  "microsegapt/model.py": {
+    "source": "clustering/universal/raw_point_voxel.py",
+    "source_sha256": "95442a4b9ad49989c418bcbae7fdf55dbf451bfdbf231c3aab1e60182fd629c3",
+    "retained_definitions": [
+      "RawPointVoxelConfig",
+      "element_table",
+      "raw_tokens",
+      "grid_neighbors_reference",
+      "grid_neighbors",
+      "unique_cells",
+      "topology",
+      "atomic_neighbors",
+      "to_device",
+      "mlp",
+      "pool_mean",
+      "SparseStencilBlock",
+      "RawPointVoxelModel",
+      "load_raw_model"
+    ],
+    "active_variant_only": true,
+    "exported_sha256": "150fc6dca87db8b4188945c1a1886a6b9cbae983ed54fd83ea7931824ff09c2f"
+  },
+  "microsegapt/attention.py": {
+    "source": "clustering/universal/raw_alternative_backbones.py",
+    "source_sha256": "a1223e608b226e769a4a8aab048080170d38600836d33be0f5d90ef5366168c9",
+    "retained_definitions": [
+      "serialization_order",
+      "pack_serialized_patches",
+      "serialized_groups",
+      "SerializedPointBlock"
+    ],
+    "active_variant_only": true,
+    "exported_sha256": "6575dbb0fd14bea09396d3d9f4be6972e399d6875f27ff1df7b88734e475eb66"
+  },
+  "microsegapt/semantic.py": {
+    "source": "companion_fix.py of the manuscript (fixA) on clustering/universal/panoptic_branch.py, variant semantic",
+    "retained_definitions": [
+      "GraphBlock",
+      "local_context",
+      "PanopticBranch (semantic heads + ContextBranch input)",
+      "compose",
+      "boundary_targets",
+      "panoptic_loss (semantic variant)"
+    ]
+  },
+  "microsegapt/selection.py": {
+    "source": "clustering_runs/entrypoints/v118_training.py",
+    "source_sha256": "3e0e3260b965fa0143deed505703e4724cf99a665182ddb382dd37f82bc71a45",
+    "retained_definitions": [
+      "balanced_score"
+    ],
+    "active_variant_only": false,
+    "exported_sha256": "3072c8d3e4924d50baa6a7b34e3561f3d55e3310ab1e4b28385c9697b6d52b0c"
+  },
+  "microsegapt/training.py": {
+    "source": "clustering_runs/entrypoints/train_v114_raw_point_voxel.py",
+    "source_sha256": "3f331759482a410429c91e6349194a2eeace871d57ca41156867a8f753e5229f",
+    "retained_definitions": [
+      "report",
+      "loss_function",
+      "metrics",
+      "selected_evaluation_records",
+      "selection_score",
+      "retention_failures",
+      "evaluate",
+      "checked_backward_step",
+      "main"
+    ],
+    "active_variant_only": true,
+    "exported_sha256": "6d2c8dea470495a932a0bc8864100eba222a8fbf4e54a5e74f7867b8a182b40d"
+  },
+  "microsegapt/runtime.py": {
+    "source": "clustering/universal/raw_point_voxel_runtime.py",
+    "source_sha256": "85847e5f6834c8998ba9bfea6f70550ba3eacce46775aa8f68cf1e14c12b38e0",
+    "scope": "Published inference/features only; imports adapted",
+    "exported_sha256": "12ada86dbad142ea65f43a8ef556a277ed94da5bbae49fb442f3e77768c60371"
+  },
+  "microsegapt/spatial.py": {
+    "source": "clustering/universal/raw_spatial_index.py",
+    "source_sha256": "3d9289cea8d63c3831fbc0ed4a8471d39122a4da20dfe53709e1e4bf27ee8034",
+    "scope": "Published inference/features only; imports adapted",
+    "exported_sha256": "974abfbefbe5216c8f0ab220ba4bb8b1416298ce71a7608d08fd3af96ae11d49"
+  },
+  "microsegapt/cache.py": {
+    "source": "clustering/universal/serialized_layer_cache.py",
+    "source_sha256": "0af5c96628834178a0113dd1b3fd3b6f238baf1633705363d38d9d7993897bf7",
+    "scope": "Published inference/features only; imports adapted",
+    "exported_sha256": "0190dbad21b72ffc5bd1058e2c6dd96ae80f97ff4fbfe46c549f81701dc3cbb0"
+  },
+  "microsegapt/__init__.py": {
+    "source": "Paper-package input, loading or entrypoint implementation",
+    "exported_sha256": "ed15dcd7ff529953e8b2ba06592a3f27245a9713672c47ccd755f876cb204f99"
+  },
+  "microsegapt/__main__.py": {
+    "source": "Paper-package input, loading or entrypoint implementation",
+    "exported_sha256": "9bd911e83eaaba12aa24982ad0e66d417ce15e61ac03b247f4a2d584c249be25"
+  },
+  "microsegapt/bundle.py": {
+    "source": "Paper-package input, loading or entrypoint implementation",
+    "exported_sha256": "7b9b199ae1d2e57fa7cad3809f166d5511469cb6924a6cfec039586b8e14534d"
+  },
+  "microsegapt/chemistry.py": {
+    "source": "clustering/common/element_descriptors.py",
+    "source_sha256": "a8b75291d1e00d23f7a4feacd8bc59d7277409babae0b7a6af00206fc006d34a",
+    "scope": "Published inference/features only; imports adapted",
+    "exported_sha256": "e67da21dd61f685350df667c9838980b472bf60ec93c0f04c7db574354f1a996"
+  },
+  "microsegapt/cli.py": {
+    "source": "Paper-package input, loading or entrypoint implementation",
+    "exported_sha256": "ab4e265196444ad9f97118b2c9c89ad48d897ed994655d46084e52dd96d454e3"
+  },
+  "microsegapt/data.py": {
+    "source": "Paper-package input, loading or entrypoint implementation",
+    "exported_sha256": "d2e84b6e211eafbab4a2382cf83ce420e5426aa021cc887d9e5bf029de93ece4"
+  },
+  "microsegapt/train_semantic.py": {
+    "source": "Paper-package entrypoint; recipe of companion_fix.py (fixA): class-balanced sampling, cosine decay, macro-F1 selection"
+  },
+  "microsegapt/spectrum.py": {
+    "source": "clustering/universal/range_free.py",
+    "source_sha256": "b147f3849140171bde33eecbe2cf8b626f81e6721d3b94bad9f286cf12ab0f46",
+    "additional_source": "clustering/synthetic/mass_spectrum.py (sample_mc, atomic ions at a scalar field)",
+    "additional_source_sha256": "73188ef6ebb3d4c32046ed441f6c70e637f3b94e5ee6404f11d24d24a284a107",
+    "retained_definitions": [
+      "SpectrumNames",
+      "components",
+      "tolerance",
+      "find_regions",
+      "peel",
+      "fit_amplitudes",
+      "global_fit",
+      "voxels",
+      "smooth",
+      "local_share",
+      "analyse",
+      "attach",
+      "prepare",
+      "is_prepared",
+      "background",
+      "with_given_identities",
+      "tokens",
+      "summary",
+      "subset",
+      "inference_record",
+      "fill_background",
+      "sample_mc",
+      "resample",
+      "TrainingInput"
+    ],
+    "omitted_definitions": [
+      "identified (diagnostic)",
+      "mark_checkpoint",
+      "main"
+    ],
+    "scope": "Published input front end; constants unchanged; imports adapted; isotope and charge tables read from microsegapt/isotopes.py",
+    "exported_sha256": "0091d5ab25ddff83ba98fcff3e65ee3604627604ab16e51304c4279ef6b273cd"
+  },
+  "microsegapt/isotopes.py": {
+    "source": "clustering/synthetic/isotopeTable.h5 (NIST isotope reference) and clustering/synthetic/FCSR_parameters.csv (Tegg et al. 2024, doi:10.1093/mam/ozae047)",
+    "source_sha256": {
+      "isotopeTable.h5": "c31d3145243a1c3cf8bc55e77756101d03ac470785e417a35d4761f1ab02bf46",
+      "FCSR_parameters.csv": "974baffaac838b68254c7d7611398dbd8223d78f899e1b9272f4faf557028071"
+    },
+    "scope": "Exact float64 values as loaded by the original implementation: isotopes of the 69 table entries accepted by the descriptor lookup, in table order, and charge-state fractions at 35 V/nm of the 53 descriptor elements",
+    "exported_sha256": "e3591ab657e6e07eecba8724e4084c1881f2931b2cbd9345d12e041648ab9cdf"
+  }
+}

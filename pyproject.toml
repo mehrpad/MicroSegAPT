@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "microsegapt"
+version = "0.3.1"
+description = "Multiscale multitask atom-wise APT segmentation from coordinates and mass-to-charge"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{name = "Mehrpad Monajem"}]
+dependencies = ["numpy>=1.24", "scipy>=1.10", "scikit-learn>=1.3"]
+[project.optional-dependencies]
+dl = ["torch>=2.6"]
+synthetic = ["pandas>=1.5", "tables>=3.8"]
+test = ["pytest>=7"]
+[project.scripts]
+microsegapt = "microsegapt.cli:main"
+microsegapt-train = "microsegapt.training:main"
+microsegapt-prepare-bank = "microsegapt.data:main"
+microsegapt-train-semantic = "microsegapt.train_semantic:main"
+microsegapt-generate-bank = "microsegapt.synthetic.families:main"
+[tool.setuptools.packages.find]
+include = ["microsegapt*"]
+[tool.setuptools.package-data]
+"microsegapt.synthetic.current" = ["isotopeTable.h5", "FCSR_parameters.csv"]
+"microsegapt.synthetic.frozen_20261020" = ["isotopeTable.h5"]

@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use MicroSegAPT, its weights or its training data, please cite the article below."
+title: "MicroSegAPT"
+abstract: "Multiscale multitask atom-wise segmentation of atom probe tomography data from coordinates and mass-to-charge, with the generator of its synthetic training data."
+type: software
+version: 0.3.1
+repository-code: "https://github.com/mehrpad/MicroSegAPT"
+authors:
+  - family-names: Monajem
+    given-names: Mehrpad
+  - family-names: Ott
+    given-names: Benedict
+  - family-names: Göbel
+    given-names: Erik
+  - family-names: Vollhüter
+    given-names: Jan
+  - family-names: Ortner
+    given-names: Patrick
+  - family-names: Felfer
+    given-names: Peter
+preferred-citation:
+  type: article
+  title: "MicroSegAPT: Multiscale, multitask atom-wise segmentation of precipitates, chemical order, and solute clusters in atom probe tomography"
+  authors:
+    - family-names: Monajem
+      given-names: Mehrpad
+    - family-names: Ott
+      given-names: Benedict
+    - family-names: Göbel
+      given-names: Erik
+    - family-names: Vollhüter
+      given-names: Jan
+    - family-names: Ortner
+      given-names: Patrick
+    - family-names: Felfer
+      given-names: Peter
+  year: 2026

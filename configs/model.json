@@ -1,0 +1,67 @@
+{
+  "name": "MicroSegAPT",
+  "architecture": {
+    "width": 32,
+    "neighbors": 16,
+    "voxel_nm": 0.5,
+    "levels": 3,
+    "edge_chunk": 4096,
+    "input_channels": 12,
+    "regional_geometry": true,
+    "coarse_attention": false,
+    "backbone": "serialized_transformer",
+    "phase_refinement": false,
+    "sparse_regional": false,
+    "input_frontend": "peellocal"
+  },
+  "input": {
+    "required": [
+      "coords (N x 3, nm)",
+      "mc (N, mass-to-charge in Da)"
+    ],
+    "range_file_required": false,
+    "element_identities_supplied_to_model": false,
+    "frontend": "peellocal: the 12 input channels are computed from the specimen mass-to-charge spectrum (microsegapt/spectrum.py)",
+    "background_events": "events outside every identified mass peak are removed before inference and take the prediction of the nearest retained ion",
+    "optional_labels": "element_ids and element_names are used for per-species scoring only"
+  },
+  "parameters": 53452,
+  "thresholds": {
+    "ordering": 0.6917354464530945,
+    "cluster": 0.5765907764434814,
+    "phase": 0.5692826509475708,
+    "boundary": 0.655655026435852
+  },
+  "binary_checkpoint": "weights/final_weights.pt",
+  "binary_sha256": "f5d55a7c8b356711e58fd5fec7e028770c63d8588a9a9fe375f5cf8c0b7c32b6",
+  "semantic_checkpoint": "weights/semantic.pt",
+  "semantic_sha256": "115a16738506265aec1da02e45539d646ad0cb4f7d83b524bdc84d629935d382",
+  "classes": [
+    "matrix",
+    "beta_phase",
+    "comp_cluster",
+    "dual_phase",
+    "gamma_double_prime",
+    "gamma_prime",
+    "l12"
+  ],
+  "instance_ids_enabled": false,
+  "gaussian_enabled": false,
+  "semantic_companion": {
+    "recipe": "fixA",
+    "variant": "semantic",
+    "context": {
+      "voxels_nm": [
+        0.7,
+        1.4
+      ],
+      "pool": 3
+    },
+    "seed": 17,
+    "epoch": 11,
+    "validation_macro_f1": 0.7151134086302185,
+    "validation_stage": "checkpoint selection before category filtering",
+    "unclassified_id": 7,
+    "composition": "0 below the phase threshold, otherwise 1-6 for a supported name or 7 for unclassified precipitate. Require conditional probability >= 0.50 and >= 4 matching provisional labels among the nearest 8 other phase ions within 1 nm."
+  }
+}

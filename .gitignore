@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+outputs/
+training_bank/
+.venv/
+microsegapt_training_bank/
+synthetic_bank/
+synthetic_training_bank/
+annotated_bank/
+microsegapt_training_bank*.zip
+.env
+.env.*

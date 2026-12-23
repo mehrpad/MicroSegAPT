@@ -1,0 +1,99 @@
+{
+  "reference_seed": 17,
+  "seeds_trained": [
+    17,
+    42,
+    73
+  ],
+  "reference_selection": "Highest harmonic mean of validation AP and F1 across the five domains within the constituent-weighted regional architecture (seeds 17, 42, 73 respectively: 0.85514546, 0.84955531, 0.85508097)",
+  "stages": [
+    {
+      "stage": 1,
+      "input": "supplied element identities",
+      "initialization": "random",
+      "epochs": 40,
+      "steps_per_epoch": 160,
+      "learning_rate": 0.0003,
+      "cluster_replay": false,
+      "selection": "harmonic validation AP",
+      "command_options": "--learning-rate 0.0003 --selection harmonic --no-cluster-replay"
+    },
+    {
+      "stage": 2,
+      "input": "supplied element identities",
+      "initialization": "stage 1",
+      "epochs": 40,
+      "steps_per_epoch": 160,
+      "learning_rate": 0.0001,
+      "cluster_replay": true,
+      "selection": "balanced validation AP and F1",
+      "command_options": "--initialize <stage 1>/model_best.pt",
+      "result": "weights/initial_training_weights.pt (reference seed)"
+    },
+    {
+      "stage": 3,
+      "input": "mixed: supplied identities with probability 0.5, otherwise spectrum-derived features; validation and test always spectrum-derived",
+      "initialization": "stage 2; it competes in checkpoint selection",
+      "epochs": 640,
+      "steps_per_epoch": 160,
+      "learning_rate": 0.0001,
+      "cluster_replay": true,
+      "true_input_fraction": 0.5,
+      "resample_synthetic_spectra": true,
+      "selection": "balanced validation AP and F1",
+      "command_options": "--epochs 640 --initialize weights/initial_training_weights.pt --select-from-initialization --input-frontend peellocal --true-input-fraction 0.5 --resample-synthetic-spectra",
+      "result": "weights/final_weights.pt (epoch 610 of the reference seed)"
+    }
+  ],
+  "initialization_checkpoint": "weights/initial_training_weights.pt",
+  "initialization_sha256": "3a2b5b6eda401e2ff06665e2b47d1dca676712e577dc3651ee076d3e5c191694",
+  "initialization_verified": "equals initialization_sha256 stored inside weights/final_weights.pt",
+  "final_epoch": 610,
+  "seed": 17,
+  "maximum_context_ions": 16384,
+  "weight_decay": 0.0001,
+  "cosine_eta_min_factor": 0.1,
+  "gradient_clip_norm": 2,
+  "precision": "float32",
+  "thresholds": "fitted on validation crops of the selected epoch; stored in the checkpoint",
+  "spectrum_resampling": "natural isotopes, charge states at 35 V/nm, 0.03 Da resolution, 10% thermal tails; generator seeded by crc32 of the record key",
+  "bank_sha256": "43c919d7cf4ba244c275e17fc22b647f1472a9063693ed6ae90242a07e6c1f89",
+  "bank": "1698 records: synthetic 984 train / 324 validation / 270 test in 41 families (every ion of a precipitate is a phase positive, only solute ions of a solute cluster are cluster positives, cluster memberships with fewer than five observed solute ions are masked), 28/4/8 AtomNet and 40/20/20 HiPerClust records; crop protocol 1052/106/110",
+  "training_bank_included": false,
+  "training_bank_download": {
+    "location": "https://doi.org/10.5281/zenodo.25526758",
+    "archive": "microsegapt_training_bank_v3.zip",
+    "bytes": 2697417109,
+    "archive_sha256": "8e7c2b417d39a0bf0f110eec3e5690b325c1efb8384dc17cea51b818df9ee988",
+    "manifest_sha256": "43c919d7cf4ba244c275e17fc22b647f1472a9063693ed6ae90242a07e6c1f89",
+    "manifest": "the bank of the shipped weights (1698 records), paths relative to the unzipped folder microsegapt_training_bank"
+  },
+  "synthetic_records_regenerable": "microsegapt-generate-bank reproduces all 1578 synthetic records of the present bank array for array; see configs/synthetic_bank.json",
+  "semantic_companion": {
+    "recipe": "fixA",
+    "variant": "semantic",
+    "epochs": 24,
+    "steps_per_epoch": 200,
+    "seed": 17,
+    "learning_rate": 0.0003,
+    "minimum_learning_rate": 1e-05,
+    "schedule": "cosine over all updates",
+    "weight_decay": 0.0001,
+    "sampling": "class-balanced: a named category (or none) uniformly, then a family holding it, a record and a tile",
+    "loss": "0.25 balanced membership BCE + class-weighted category cross-entropy + 0.5 balanced transition BCE",
+    "input": "frozen features and input channels of the final weights, plus the input channels averaged over 3x3x3 boxes of 0.7 and 1.4 nm voxels minus the context mean",
+    "composition": "0 below the phase threshold, otherwise 1-6 for a supported name or 7 for unclassified precipitate. Require conditional probability >= 0.50 and >= 4 matching provisional labels among the nearest 8 other phase ions within 1 nm.",
+    "selection": "maximum pooled validation macro F1 of the provisional category map before filtering (epoch 11, 0.715)",
+    "training_data": "1,158 synthetic records from 33 families (manifest 11b0776e...), with separate per-ion generator annotations. Category targets are not part of the binary training archive.",
+    "sha256": "115a16738506265aec1da02e45539d646ad0cb4f7d83b524bdc84d629935d382",
+    "retraining_with_this_package_verified": false
+  },
+  "example_is_test_only": true,
+  "retraining_with_this_package_verified": false,
+  "training_commands_checked": "Full training was not repeated for package verification.",
+  "label_definition": "precipitate_region_vs_solute_cluster_v3",
+  "training_gpu": {
+    "seed_17": "NVIDIA GeForce RTX 4080 SUPER",
+    "seeds_42_73": "NVIDIA GeForce RTX 3080"
+  }
+}

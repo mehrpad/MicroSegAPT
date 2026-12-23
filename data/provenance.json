@@ -1,0 +1,25 @@
+{
+  "public_name": "Nimonic-inspired two-phase simulation 3",
+  "key": "tapsim_3",
+  "split": "test",
+  "ions": 1250000,
+  "coordinates": "nm; all original rows retained",
+  "source_sha256": "78fd2234626a08ea1553a9124154ca6436b0ccd97fe33749a1217b8f03d273e9",
+  "range_sha256": "9f3d3ab1118ab701711694d263a2b45261b2c250622961534702b0e6c7494d45",
+  "frozen_external_cache_sha256": "6ee51ebb3586d6e906110eebda6c452cfa6bb2e63757b8f25baa32374f57c237",
+  "original_alignment_checked": true,
+  "sha256": "f47c2429424340f170575b3186bc9d6ab3fba9f3bac3fc3e6fd36e0b414a048b",
+  "bytes": 19077615,
+  "label_support": {
+    "phase": true,
+    "ordering": false,
+    "cluster": false,
+    "boundary": false,
+    "multiclass": false
+  },
+  "notes": "Source region labels are simulator populations; not validated physical particle identities. All constituent species are included. No training or threshold selection on this example.",
+  "model_input": "coords and mc only; element_ids and element_names are scoring labels and never reach the network",
+  "mass_to_charge": "The simulation carries no measured mass spectrum. mc holds the array of the published evaluation: isotope and charge state of every ion drawn from its true species (natural abundances, charge states at 35 V/nm, 0.03 Da resolution, 10% thermal tails; numpy default_rng seeded by crc32 of the key). The 36,634 ions of species Unknown keep their stored value.",
+  "mass_array_sha256": "aff2022a48eb330a69b923f1b684190989bd1d04d0fc70191fb20381819e4ea5",
+  "mass_array_sha256_scope": "digest of shape, dtype and bytes of mc as recorded by the published evaluation; verified equal when the file was built"
+}

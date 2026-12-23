@@ -1,0 +1,92 @@
+{
+  "description": "Regeneration of the synthetic records of the published training bank with microsegapt.synthetic, compared array by array (values and dtypes) with the bank used to train the published weights.",
+  "training_bank_manifest_sha256": "43c919d7cf4ba244c275e17fc22b647f1472a9063693ed6ae90242a07e6c1f89",
+  "synthetic_records": 1578,
+  "identical_records": 1578,
+  "differing_records": [],
+  "records_compared_per_split": {
+    "train": 984,
+    "validation": 324,
+    "test": 270
+  },
+  "splits_and_families_equal_to_manifest": true,
+  "generators": {
+    "frozen_20261020": 1158,
+    "current": 420
+  },
+  "arrays_compared": [
+    "coords",
+    "element_ids",
+    "element_names",
+    "mc",
+    "phase",
+    "valid_phase",
+    "ordering",
+    "valid_ordering",
+    "cluster",
+    "valid_cluster",
+    "boundary",
+    "valid_boundary",
+    "cluster_instance"
+  ],
+  "families": {
+    "legacy/000": 24,
+    "legacy/001": 24,
+    "legacy/010": 24,
+    "legacy/011": 24,
+    "legacy/100": 24,
+    "legacy/101": 24,
+    "legacy/110": 24,
+    "legacy/111": 24,
+    "legacy/cluster_on_dislocation": 48,
+    "legacy/dislocation_neutral": 72,
+    "legacy/dislocation_segregated": 72,
+    "legacy/gb_neutral": 72,
+    "legacy/gb_segregated": 72,
+    "legacy/phase_on_dislocation": 48,
+    "legacy/phase_on_gb": 48,
+    "legacy/weak_interface_segregation": 24,
+    "pilot/almgsi_mixed": 120,
+    "pilot/almgsi_preaged": 120,
+    "v109/a718_gamma_prime_double_prime": 30,
+    "v109/co_ni_connected_morphology": 30,
+    "v109/co_ni_high_fraction": 30,
+    "v109/co_ni_reversed_control": 30,
+    "v109/co_ni_strong": 30,
+    "v109/co_ni_weak": 30,
+    "v110/a718_gamma_prime_double_prime": 30,
+    "v110/bcc_dual_partition_high_fraction": 30,
+    "v110/bcc_dual_partition_reversed": 30,
+    "v110/bcc_dual_partition_strong": 30,
+    "v110/bcc_dual_partition_weak": 30,
+    "v110/co_ni_connected_morphology": 30,
+    "v110/co_ni_high_fraction": 30,
+    "v110/co_ni_reversed_control": 30,
+    "v110/co_ni_strong": 30,
+    "v110/co_ni_weak": 30,
+    "v110/hcp_dual_partition": 30,
+    "v120/co_base_connected": 30,
+    "v120/co_base_high_fraction": 30,
+    "v120/co_base_strong": 30,
+    "v120/co_base_weak": 30,
+    "v120/nial_cr_strong": 30,
+    "v120/nial_cr_weak": 30
+  },
+  "environment": {
+    "windows": {
+      "python": "3.9.20",
+      "numpy": "1.26.3",
+      "scipy": "1.13.1",
+      "pandas": "2.3.2",
+      "cpu_only": true,
+      "records": "all 1,578 synthetic records regenerated and compared"
+    }
+  },
+  "not_regenerated": {
+    "atomnet": 40,
+    "hiperclust": 80,
+    "reason": "native benchmark records, distributed with the training bank archive"
+  },
+  "date": "2026-12-17",
+  "label_definition": "precipitate_region_vs_solute_cluster_v3 (microsegapt/synthetic/region_labels.py)"
+}
